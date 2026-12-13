@@ -1,0 +1,238 @@
+---
+title             : "Spontaneous Comprehension of Various Symbol–Referent Relationships by Children of the Congo Basin"
+shorttitle        : "Comprehension of Symbol–Referent Relationships"
+author: 
+  - name          : "Gregor Kachel"
+    affiliation   : "1"
+    corresponding : yes    # Define only one corresponding author
+    address       : "Universitätsallee 1, C1.008a, 21335 Lüneburg"
+    email         : "gregor.kachel&#64;leuphana.de"
+    role: 
+      - "Conceptualization"
+      - "Funding Acquisition"
+      - "Project Administration"
+      - "Investigation"
+      - "Methodology"
+      - "Data Curation"
+      - "Formal Analysis"
+      - "Visualization"
+      - "Writing - Original Draft Preparation"
+  - name          : "Sarah Pope-Caldwell"
+    affiliation   : "2"
+    role:
+      - "Conceptualization"
+      - "Project Administration"
+      - "Investigation"
+      - "Validation"
+      - "Writing - Original Draft Preparation"  
+  - name          : "Wilson Vieira"
+    affiliation   : "3"
+    role:
+      - "Investigation"
+      - "Data Curation"
+      - "Writing - Review & Editing"
+  - name          : "Manuel Bohn"
+    affiliation   : "1,3"
+    role:
+      - "Methodology"
+      - "Software"
+      - "Formal Analysis"
+      - "Validation"
+      - "Ressources"
+      - "Writing - Review & Editing"
+      - "Supervision"
+  - name          : "Daniel B. M. Haun"
+    affiliation   : "3"
+    role:
+      - "Conceptualisation"
+      - "Ressources"
+      - "Supervision"
+      - "Writing - Review & Editing"
+affiliation:
+  - id            : "1"
+    institution   : "Institute of Psychology in Education, Leuphana University, Lüneburg"
+  - id            : "2"
+    institution   : "Department of Psychology, Georgia State University, Atlanta"
+  - id            : "3"
+    institution   : "Department of Comparative Cultural Psychology, MPI for Evolutionary Anthropology, Leipzig"
+
+
+note: "\\clearpage"
+authornote: |
+
+    *Ethics, consent and conflict of interest*: The study obtained ethical clearance from the MPG Ethics Commission in Munich, Germany, falling under an umbrella ethics application (Appl. No. 2021_45). Informed consent has been obtained from all participants and their respective parents. The authors declare no conflict of interest. *Funding*: Gregor Kachel was supported by the German Research Foundation (Deutsche Forschungsgemeinschaft) under project number 429220405. *Consent of Publication*: Not applicable. The manuscript presents no data from any individual person such as individual details, videos or photos. *Scientific Integrity and Openness*: The data and code necessary to reproduce the analyses presented here are publicly accessible, as are the materials necessary to attempt to replicate the findings. Analyses were exploratory. For data, code, materials, and the reproducible manuscript please see XXXXLINKXXXX. *Artificial intelligence*: The manuscript and analysis code has been checked for consistency, redundancy, spelling and grammar using artificial intelligence or AI assisted technologies. No artificial intelligence was used in the creation of the research design or manuscript text.    *Acknowledgments*: This work would not have been possible without the outreach and support in data collection by Ardain Dzabatou, Destin Dzanguende, Diop Dzabatou and Bienvenue Mbongi at the Republic of the Congo field site. We are thankful to Susanne Mauritz for her help in organizing this project as well as Mandy Klatt for help with translation. Finally, we are very thankful to all parents and children participating in the study.
+
+abstract: |
+  Developmental research on graphic communication comparing performance in post-industrial urban societies and small-scale communities from graphically sparse environments provides a highly valuable contrastive lens for exploring pragmatic and symbolic skills. Using stimuli established in a sample of German urban middle-class children, we presented 47 children (ages 3–11) from two Congo Basin communities, BaYaka foragers and Bandongo fisher-farmers, with a symbolic object-choice task employing a suite of unfamiliar graphic cues spanning direct representation, part–whole completion, and analogies in number, size, and form. Children from both communities solved these tasks spontaneously, without feedback and at similar rates. Performance increased with age and mirrored the hierarchy of relational complexity previously observed in Germany: children performed best with iconic cues and struggled most with abstract analogies. Findings demonstrate an intuitive capacity to decode novel graphic information while supporting broader evidence that early pictorial enculturation facilitates graphic communication.
+  
+keywords          : "Visual Communication, Graphic Communication, Symbol-Referent Relationships, Congo Basin, BaYaka,
+Bandongo, Pragmatics, Symbol Mapping, Iconicity, Analogy, Number"
+wordcount         : "4034 words; Number of Pages: 22; Number of Figures: 2; Number of Tables: 1"
+bibliography      : ["library.bib"]
+floatsintext      : no
+linenumbers       : yes
+draft             : yes
+mask              : no
+figurelist        : no
+tablelist         : no
+footnotelist      : no
+output:
+  papaja::apa6_doc: default
+    
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+<!-- Packages, Setup, Read data for all studies, and prepare for analyses -->
+
+```{r setup, include = FALSE, echo=FALSE, warning=FALSE}
+
+if (!require(papaja)) install.packages('papaja'); library(papaja) 
+if (!require(tidyverse)) install.packages('tidyverse'); library(tidyverse) 
+
+# Seed for random number generation
+set.seed(42)
+knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
+
+source("./analyses_symlitcross.R")
+
+
+```
+
+<!-- Hier gehts los -->
+
+# Introduction
+Documenting coordination during hunting trips among the Mbendjele, a subgroup of BaYaka forest foragers, Lewis [-@lewis2009words] highlights that "from whistles and hand signals to animal sounds, singing and lexical exchange, Mbendjele use whatever communicative mode is most effective for achieving their aims," while describing a rich repertoire of symbolic practices flexibly rooted in ad hoc conventions and tied to situational relevance. Such behavior is a testament to the flexibility of symbolic communication in humans [@tomasello2010origins; @Donald1991origins], who are distinctly able to switch from verbal exchange to - for example - gesture [@bohn2019young] when the auditory channel is blocked or hindered, as is the case in the low-visibility environment of a dense equatorial forest or under the silence imperative of a still hunt [@lewis2009words]. In this context, asynchronous communication requiring the production of artifacts and signs is also quite common. To claim a fruit tree or beehive, both BaYaka and Bandongo place crosses made from sticks as markers on a point of interest, and to indicate to followers where one went on a forking path, hunters may draw salient lines in the ground to highlight the branch they took. Despite this symbolic ingenuity, more permanent graphic representations outlining territory in maps, landmarks carved into trees, or figural depictions currently appear to be rare or absent in the traditional culture of BaYaka and Bandongo communities, arguably because there is no need given their high immersion in subsistence activities, familiarity with the terrain, and focus on immediacy. Consequently, these communities offer a unique opportunity to investigate visual communication in graphically sparse environments.
+
+Ongoing habitat encroachment and the gradual erosion of traditional lifeways are introducing market labor and industrial goods into remote communities, leaving everyday environments increasingly saturated with symbols. Beyond diminishing cultural diversity, this shift rapidly narrows the opportunity to study how children with limited exposure to graphic artifacts spontaneously decode unfamiliar graphic communication and closes a vital window into the development of pragmatic and symbolic abilities. Although urgently needed [@Nielsen2017persistent], cross-cultural research specifically into graphic communication remains scarce and particularly in communities with minimal exposure to mass-produced visual media. Existing cross-cultural work has focused primarily on object depiction, consistently showing that pictorial production and comprehension depend heavily on cultural scaffolding. In a remote Papua New Guinea village lacking an Indigenous graphic art tradition, Martlew and colleagues [@martlew1996human] found that conventional representational human figure drawings emerged almost exclusively among schooled children (aged 10–15 years), underscoring the role of explicit instruction and visual models in pictorial production. Similar experience-dependent constraints appear in early comprehension: Walker and colleagues [@walker2013role] observed that Tanzanian infants and toddlers without prior exposure to pictorial media failed to map novel words onto depicted objects in picture books (Study 1), even though they recognized familiar depicted objects and readily learned and generalized novel words from real 3D objects. Likewise, comparing 24- to 51-month-olds in Canada, India, and Peru, Callaghan and colleagues [@callaghan2012young] further demonstrated that early symbolic competence is driven by social scaffolding rather than mere visual exposure. Although 2D graphic media were common across all sites (85%–100%), all Canadian homes provided child-directed picture books and drawing materials, compared to 0% in India and 20% in Peru, where imagery consisted mostly of adult-oriented calendars or stored photographs. Correspondingly, Canadian children succeeded above chance on symbol–referent comprehension tasks roughly 1.5 years earlier than their Indian and Peruvian peers and produced mature object drawings about one year earlier, highlighting the importance of active symbol creation and adult–child pictorial interaction.
+
+Whereas these studies emphasize how cultural experience shapes the depiction and recognition of individual objects, even less work has examined how children extract communicative or relational information from graphic systems without prior training. A notable exception comes from Dehaene and colleagues [@dehaene2006core], who presented a map-reading paradigm to the Munduruku, an isolated Indigenous group in the Amazon. In outdoor search games using geometric maps with landmarks to locate hidden items, both Munduruku adults and children succeeded without prior experience demonstrating an intuitive human capacity to extract spatial information from geometric representations. 
+
+Beyond spatial maps, however, meaning in graphic communication or gesture may be grounded in various dimensions ranging from direct iconicity to abstract relational analogies, such as analogies in number, size, or composition. To map when various symbol–referent relationships become spontaneously accessible in development, Kachel and colleagues [@kachel2026spontaneous] administered a touchscreen-based symbolic object-choice task in which a cartoon character provided graphic cues to help children select a target. In a first condition (*Representation*), where an outline drawing directly depicted a geometric shape (e.g., a circle or square), children already succeeded at 36 months, that is the age at which children in graphically saturated environments typically master standing-for symbolic representations [@deloache2004becoming; @deloache2011early]. When half of the cue was omitted (*Pars Pro Toto*) and the task required mental completion, success emerged slightly later at 38 months [Study 1, @kachel2026spontaneous]. When cues and targets differed in shape and aligned only along more abstract dimensions such as size, number, or shape analogies, children succeeded around their fourth birthday [Study 3, @kachel2026spontaneous]. Together, these findings indicate that iconicity serves as an entry point into symbolic competence, whereas reduced visual similarity [@ganea2008transfer] and greater reliance on abstract relational information increase representational demands [@callaghan2000factors]. Although this densely sampled benchmark dataset charts children's grasp of a wide spectrum of graphic symbol–referent relationships, it was collected exclusively in a single urban, post-industrialized, upper-middle-class setting. Children in such environments are continuously surrounded by two-dimensional symbolic artifacts (e.g., picture books, digital screens, road signs, and maps) and are explicitly encouraged to engage with drawings, geometric shapes, numbers, icons, and script. It remains unclear to what extent spontaneous understanding of iconic and abstract representations depends on being immersed in a graphically saturated environment [@callaghan2000factors; @deloache1995early].
+
+The current study addresses this gap by administering a subset of stimuli from Kachel and colleagues [@kachel2026spontaneous] to children growing up in the graphically sparse context of a village in the Likouala Department of the Republic of the Congo. We tested children belonging to two cultural groups, BaYaka hunter-gatherers and Bandongo fisher-farmers, who both seasonally reside in the village [@lew2026social; @lewis2002forest; @lewis2016play; @bahuchet2017cultural; @boyette2020fatherhood; @koichi1995seasonal]. The original study featured 12 conditions. In the current context, we selected the five most prototypical cases: two relying solely on iconicity (*Representation* and *Pars Pro Toto*) and three relying on more abstract analogical symbol–referent relationships (*Number of Object*, *Size of Object*, and *Simple Form Analogy*, hereafter referred to as *Number*, *Size*, and *Form Analogy*). In doing so, this study contributes to the scarce literature on graphic symbol comprehension outside graphically dense settings.
+
+Based on prior findings, we hypothesized that (*H1*) comprehension of graphic symbols generally increases with age, (*H2*) children are more successful with highly iconic symbol–referent relationships (*Representation*, *Pars Pro Toto*) than with abstract, analogy-based symbolic cues (*Size*, *Number*, *Form Analogy*) [@callaghan2015development; @kachel2026spontaneous], and (*H3*) formal schooling confers a specific advantage [@martlew1996human; @callaghan2012young], such that Bandongo children, who regularly attend primary school, will outperform their BaYaka peers, who attend school much less regularly.
+
+# Methods
+
+## Participants
+The sample comprises data from 47 children ($n = 26$ female) belonging to the BaYaka ($n = 21$, $n = 9$ female, age in years: $M = 7.81$, $SD = 1.63$, range = 6–11) and Bandongo ($n = 26$, $n = 17$ female, age in years: $M = 7.92$, $SD = 2.08$, range = 3–11) communities of the Republic of the Congo. Participants were recruited from a small village ($< 1,000$ inhabitants) in the Likouala region between August and September 2023. Children were tested individually at a dedicated research house or in mobile testing tents in forest camps. When a child's exact birth date was unknown, we relied on age estimates based on community birth order [@Diekmann2017age] or consulted local research assistants. In addition, 19 children were tested but excluded from the final sample for failing the familiarization phase ($n = 11$; see below), becoming restless or uncooperative and quitting early ($n = 7$), or experiencing technical issues ($n = 1$). Child assent was obtained from all participants, and informed consent was obtained from their caregivers. All study procedures were approved by the Ethics Council MPG Ethics Commission in Munich, Germany, falling under an umbrella ethics application (Appl. No. 2021_45). All data, analyses and materials necessary for replication are publically available at XXX.
+
+## Ethnographic context 
+Although the BaYaka and Bandongo live alongside one another in the same villages and frequently interact through trade and mutual support in hunting and agriculture [@lew2026social; @lewis2002forest; @lewis2016play], their lifeways remain largely distinct. Both groups maintain clear cultural boundaries reflected in language (Yaka vs. Bondongo and Lingala), attire, and socio-behavioral traditions.
+
+The BaYaka are semi-nomadic hunter-gatherers who operate within an immediate-return foraging economy with no food storage [@boyette2020fatherhood; @koichi1995seasonal; @lewis2002forest]. Their socio-cultural framework is defined by an egalitarian social structure, high individual autonomy, cooperative resource sharing, extensive spatial freedom for children, and peer-mediated learning [@bahuchet2017cultural; @lewis2016play]. Owing to their semi-nomadic lifestyle, as well as linguistic and financial barriers, BaYaka children attend school less frequently and less consistently than their Bandongo peers.
+
+The Bandongo are more sedentary and rely on riverine and forest fishing, horticultural gardening, and limited trade with nearby towns for commercial goods [@komatsu1998food]. Unlike the BaYaka, Bandongo society is hierarchically organized along dimensions of gender, age-graded authority, division of labor, and material wealth [@komatsu1998food]. Bandongo children regularly attend local primary schools starting at age six, with some pursuing secondary education in neighboring urban centers.
+
+Both communities live in a graphically sparse environment characterized by minimal exposure to two-dimensional graphic media (such as printed signs, posters, or illustrated books) prior to school entry. Display screens are extremely rare outside of research contexts [@vieira2025social; @pope2027development; @bohn2026universal]. Neither group traditionally developed an indigenous written script [@bahuchet2017cultural] or regularly produces figurative drawings [@lewis2002forest]. However, the BaYaka regularly practice facial and body painting as well as tattooing [@lewis2002forest; @lewis2016play], and hunters employ ephemeral, non-textual spatial markers along forest paths to visually signal movement directions, tracking routes, warnings, or personal messages [@lewis2009words]. When provided with materials, older children can spontaneously produce figurative drawings [@bombjakova2018role].
+
+## Setup and Procedure
+Children were invited to play a picture-book-style search game presented on a touchscreen laptop. Instructions were delivered in the participants' primary language: Yaka for BaYaka children and Lingala for Bandongo children. Tasks were introduced via pre-recorded audio from the testing computer narrating every step of the procedure and occasionally supplemented by instructions from an adult experimenter when needed.
+
+Children first completed a *familiarization phase*. A cartoon child, introduced with the common name Mado, was displayed in a central position, and two square boxes serving as hiding places were positioned in the bottom-left and bottom-right corners of the screen. Mado held up a banana, the hiding places lifted, and the banana dropped into one of the bottom corners before being covered by one of the boxes. Participants were then prompted to touch or point to the hiding place where the banana had been hidden. Children received positive feedback ("Well done!") for correct choices and encouraging feedback ("No, that is not where the banana went. Let's try again!") for incorrect choices. If participants failed to select the correct hiding place in at least two out of four trials, they received an additional block of four familiarization trials. If they did not reach criterion after the second block, they were still permitted to complete the task, but their data were excluded from analysis.
+
+In the *test phase*, an occluder obscured the hiding event so that participants could not see where the banana was hidden. The hiding places were marked by blue geometric shapes serving as referents. Accompanied by audio narration, Mado then held up a pen and paper ("Look, Mado is going to help you!"), created a drawing ("Mado is drawing something for you. This will help you!"), and dropped the paper in a central position between the hiding places, revealing the cue. Children were then prompted to select a hiding place. During test trials, children received no performance feedback; instead, their choice was acknowledged with a neutral, cheerful response ("Thank you!") before proceeding to the next trial (see Figure 1A). All steps of the picture-book sequence were also accompanied by short sound effects (e.g., scribbling noises during drawing, swooshes accompanying movements, and click sounds upon touching the screen to make a choice).
+
+Testing sessions comprised 4 to 8 familiarization trials and 20 test trials (4 per condition), lasting no longer than 15 minutes in total. Children had to complete a minimum of 8 test trials to be included in the final sample. To scaffold performance, children were always presented with the simplest experimental condition first, in which the cues were outline drawings of the possible referents (i.e., *Representation*; see below).
+
+## Stimuli and Counterbalancing
+In each test trial, children were presented with two hiding places marked with geometric shapes. These shapes differed along one salient dimension (i.e., shape, number, or size) while remaining identical across all other dimensions (e.g., color and position), allowing a target-matching cue to serve as a referential signal (see Figure 1B for illustrations). In the *Representation* condition, the cues were direct outline drawings of the target shape. The same stimuli were reused in the *Pars Pro Toto* condition, but only half of each cue was provided, requiring children to complete the part–whole reference. In the *Number* condition, the target and distractor shared the same shape but differed in quantity. The cues had shapes distinct from both alternatives but matched the target in number, such that only intuitive numerical alignment (1 vs. 3 or 2 vs. 4) could guide the child's choice. Similarly, in the *Size* condition, the cue had a different shape from either the target or distractor but matched the target in size (small vs. large). Finally, in the *Form Analogy* condition, the target shapes were either square or round, and the cues consisted of novel shapes that were predominantly angular or rounded, respectively.
+
+For each condition, four stimulus sets were created, each featuring two variations (Figure 1C). For example, the first box in Figure 1C illustrates all stimuli for the *Representation* condition, where the first column shows a stimulus set consisting of two target/distractor options (a blue square and a blue circle) and their corresponding cues (outline drawings of a square and a circle). During testing, children saw each stimulus set only once and received only one of the two possible cues. Conditions were presented in blocks, always beginning with the *Representation* baseline, followed by the remaining four conditions presented in a counterbalanced order. Across the sample, target and distractor identities were balanced so that each option served equally often as target and distractor. Additionally, target spatial position (left vs. right) and cue identity were fully counterbalanced. For an overview of all stimuli employed in Study 1, see Figure \@ref(fig:plot-overviewstimuli).
+
+```{r plot-overviewstimuli, fig.cap = "*Overview of Stimuli* **Panel A**: Example test trial sequence showing a cartoon character hiding a banana and then providing a drawn cue. **Panel B**: Example trial layout showing a distractor, cue, and target for each experimental condition. **Panel C**: Full set of stimulus materials used across conditions, with targets displayed in blue and cues as line drawings.", echo = FALSE, out.width = "100%"}
+
+knitr::include_graphics(knitr::plot_crop("../illustrations/Stimuli.png"))
+
+```
+
+## Data Handling and Analyses
+To evaluate how children's cue-interpretation accuracy varied by age and condition across communities, we fitted a series of Bayesian logistic generalized linear mixed-effects models using the `brms` package [@burkner2017brms] in R, which interfaces with Stan [@RStan]. The binary choice on each trial ($0 = \text{incorrect}$, $1 = \text{correct}$) served as the outcome variable. To facilitate model convergence and parameter interpretability, age and trial number were centered prior to analysis. Participant-level random intercepts were included across all models to account for individual baseline differences, alongside random slopes for trial number to capture child-specific effects of learning or fatigue. The *Representation* condition served as the reference level.
+
+To analyze the data, we compared six models of increasing complexity. A baseline null model included only trial number, sex, and the random-effects structure (`brms` model notation: `correct ~ c.trial + sex + (1 + c.trial | id)`). We then fitted a main-effects model introducing the primary predictors of interest (`correct ~ community + condition + c.age + c.trial + sex + (1 + c.trial | id)`). Subsequent models incorporated two-way interactions between condition and community (`correct ~ condition * community + c.age + c.trial + sex + (1 + c.trial | id)`), condition and age (`correct ~ condition * c.age + community + c.trial + sex + (1 + c.trial | id)`), or both two-way interactions simultaneously (`correct ~ condition * community + condition * c.age + c.trial + sex + (1 + c.trial | id)`). Finally, a full model contained a three-way interaction among all fixed effects of interest (`correct ~ community * condition * c.age + c.trial + sex + (1 + c.trial | id)`). Model predictive performance was evaluated using differences in expected log predictive density ($\Delta\text{ELPD}$) calculated via approximate leave-one-out cross-validation [@sivula2025uncertainty; @mcelreath2018statistical]. Posterior distributions for parameter estimates were derived for visualization alongside their 95% credible intervals (CrIs).
+
+## Results
+The *main-effects model* without interactions yielded the best predictive performance relative to the number of parameters included ($\text{elpd}_{\text{waic}} = -613$, $SE = 7.6$; $\text{WAIC} = 1225$, $SE = 15$). Adding two-way interactions did not improve predictions relative to the number of parameters ($\Delta\text{elpd}_{\text{waic}}$ ranging from $-1.1$ to $-2.4$, all $|\Delta\text{elpd}| < 1\ SE_{\text{diff}}$), and the three-way interaction performed substantially worse ($\Delta\text{elpd}_{\text{waic}} = -6.4$, $SE_{\text{diff}} = 4.2$). Thus, we retained the main-effects model for evaluating our hypotheses.
+
+**Table 1** *Posterior Estimates for the Main-Effects Model*
+
+```{r apa-tablenew, echo=FALSE, message=FALSE, warning=FALSE}
+library(dplyr)
+library(flextable)
+library(officer)
+
+df_apa <- maineffects.coef.table %>%
+  mutate(
+    Estimate   = sprintf("%.2f", Estimate),
+    SD         = sprintf("%.2f", SD),
+    MAD        = sprintf("%.2f", MAD),
+    `Bulk ESS` = trimws(`Bulk ESS`),
+    `Tail ESS` = trimws(`Tail ESS`)
+  )
+
+flextable(df_apa) %>%
+  font(fontname = "Times New Roman", part = "all") %>%
+  fontsize(size = 11, part = "all") %>%
+  
+  align(j = 1, align = "left", part = "all") %>%
+  align(j = 2:7, align = "center", part = "all") %>%
+  
+  italic(j = c("SD", "MAD"), part = "header") %>%
+  
+  border_remove() %>%
+  hline_top(border = fp_border(color = "black", width = 1.5), part = "header") %>%
+  hline_bottom(border = fp_border(color = "black", width = 1), part = "header") %>%
+  hline_bottom(border = fp_border(color = "black", width = 1.5), part = "body") %>%
+  
+  add_footer_lines(
+    values = as_paragraph(
+      as_i("Note."),
+      " Estimates, standard deviations (",
+      as_i("SD"),
+      "), and median absolute deviations (",
+      as_i("MAD"),
+      ") are on the log-odds scale. 95% CrI = 95% credible interval; ESS = effective sample size."
+    )
+  ) %>%
+  add_footer_lines(
+    values = as_paragraph(
+      as_sup("*"),
+      "Predictors were mean-centered."
+    )
+  ) %>%
+  fontsize(size = 10, part = "footer") %>%
+  line_spacing(space = 1.15, part = "footer") %>%
+  
+  # Clean column spacing for knitting
+  autofit()
+```
+
+
+The final sample comprised 912 trials from 47 participants. Convergence of the main-effects model was confirmed via $\hat{R} = 1.00$ and effective sample sizes ($\text{Bulk ESS} > 2,300$, $\text{Tail ESS} > 2,900$) for all parameters. We found a credible positive effect of children's age (*Hypothesis 1*) on performance, with older children performing better ($b = 0.10$, $SE = 0.05$, $95\%\text{ CrI}\ [0.01, 0.19]$, $OR = 1.11$). In the baseline *Representation* condition, the intercept indicated above-chance accuracy ($b = 0.91$, $SE = 0.22$, $95\%\text{ CrI}\ [0.49, 1.33]$, $OR = 2.48$), testifying to children's general competence with the task at hand. Compared to *Representation*, performance was slightly less accurate in *Pars Pro Toto* ($b = -0.26$, $SE = 0.23$, $95\%\text{ CrI}\ [-0.71, 0.19]$, $OR = 0.77$), but the difference was not credible. Likewise, performance was lower but not credibly different in *Number* ($b = -0.36$, $SE = 0.22$, $95\%\text{ CrI}\ [-0.80, 0.08]$, $OR = 0.70$). In contrast, children showed credibly lower accuracy in *Size* ($b = -0.60$, $SE = 0.22$, $95\%\text{ CrI}\ [-1.04, -0.16]$, $OR = 0.55$) and in *Form Analogy* ($b = -0.93$, $SE = 0.22$, $95\%\text{ CrI}\ [-1.37, -0.50]$, $OR = 0.39$) (*Hypothesis 2*).
+
+While BaYaka children appeared to perform slightly worse than their Bandongo age-mates across all experimental conditions (*Hypothesis 3*; see Figure 2), the effect of community on performance ($b = -0.16$, $SE = 0.17$, $95\%\text{ CrI}\ [-0.50, 0.18]$, $OR = 0.85$) was not credible, as the 95% credible interval overlapped with zero. Similarly, *sex* ($b = -0.08$, $SE = 0.17$, $95\%\text{ CrI}\ [-0.40, 0.26]$, $OR = 0.92$) and *trial order* ($b = -0.01$, $SE = 0.01$, $95\%\text{ CrI}\ [-0.03, 0.01]$, $OR = 0.99$) did not credibly affect performance (see Table 1). For a side-by-side comparison of the developmental trajectories across the conditions and estimates for the ages of success, see Figure \@ref(fig:plot-results).
+
+```{r plot-results, fig.cap = "*Probability of Correct Responses by Condition and Age* **Panel A**: Predicted probability of correct responses across conditions, separated by community with 95% credible intervals (CrIs). **Panel B**: Developmental trajectories of overall performance by age for each community. Point markers represent participant-level mean performance. Solid colored lines indicate smoothed conditional mean performance. Shaded ribbons denote 95% CrIs.", echo = FALSE, out.width = "95%"}
+
+knitr::include_graphics(knitr::plot_crop("../illustrations/results.png"))
+
+```
+
+# Discussion
+We investigated the spontaneous comprehension of several symbol–referent relationships in two cultural groups living in a community characterized by low graphic density. We tested 47 children (Bandongo $n = 26$, BaYaka $n = 21$) aged 3 to 11 years on a subset of tasks previously established in an urban, post-industrialized middle-class context [@kachel2026spontaneous]. Across five conditions probing direct graphic representations as well as analogies in form, size, and number, children used graphic cues to guide their choices in a touchscreen, picture-book-style object-choice task. Overall and baseline performance indicated that school-aged children from these communities generally succeeded on these unfamiliar tasks spontaneously and without feedback. Consistent with our first hypothesis, performance credibly increased with age.
+
+Moreover, our findings largely replicate the developmental progression of relational complexity previously observed in an urban German sample. Children performed better in conditions featuring a strong iconic link between symbol and referent, whereas more abstract, analogy-based symbol grounding proved more demanding [@callaghan2015development; @kachel2026spontaneous]. *Representation* and *Pars Pro Toto* were the easiest conditions, with a slight advantage for *Representation* due to the additional perceptual step of form completion required to solve *Pars Pro Toto*. Consistent with prior work, *Size* and *Number* followed as moderately more complex and were almost on par with one another, whereas *Form Analogy* stood out as the most challenging symbol–referent relationship.
+
+Given that neither BaYaka nor Bandongo children have extensive experience with canonical geometric shapes, it is notable that performance in the *Representation* and *Pars Pro Toto* conditions was highly similar, even though the latter required mentally completing partial outline drawings to match full target shapes. Contrary to our third hypothesis, the slight tendency for Bandongo children, who typically have more exposure to formal schooling, to outperform BaYaka children across tasks did not meet the criterion for a credible main effect. However, considering that BaYaka and Bandongo children appear to systematically solve the tasks at hand roughly at primary school age, whereas German children, attending preschool education and growing up in a graphically saturated Western middle-class context, succeed around three to four years of age. The findings presented here still tie in with a general observation from the literature: graphic competencies develop more rapidly in cultures that strongly promote the symbolic use of pictures early in life [@callaghan2015development; @martlew1996human; @walker2013role; @callaghan2012young].
+
+Our preferred interpretation of the data, highlighting the role of enculturation and experience with graphic media, is not meant to construe the previous Western sample as a natural baseline [@kline2018variation]. Although BaYaka and Bandongo children from this field site have documented experience with screens and storybook-style paradigms [@bohn2026universal; @vieira2025social; @pope2027development], we must be careful when comparing performance not to assume that methods can automatically be transported across cultural contexts and remain equally accessible [@kline2018variation]. In addition, the age range and sampling density in our dataset are lower than in the original study, which limits fine-grained comparisons for age of attainment across the symbolic dimensions. Finally, line drawings have been reported to be particularly demanding stimuli for graphically less experienced children compared to high-fidelity drawings or photographs [@zhu2025investigating].
+
+Our findings provide an initial benchmark probing graphic symbol comprehension among BaYaka and Bandongo children. Building on this baseline, future investigations into children's pragmatic flexibility and capacity for graphic communication in these culturally rich contexts should prioritize context-specific methodological validity [@kline2018variation]. Future work should examine how children both decode and create symbols within practical, engaging, and ecologically grounded designs such as scouting games, treasure hunts, and collaborative field tasks.
+
+# References
+
+::: {#refs custom-style="Bibliography"}
+:::
